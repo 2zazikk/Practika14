@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="EventApp.MainWindow"
+        Title="Event App"
+        Width="600" Height="550">
+
+    <StackPanel Margin="20" Spacing="15">
+        <TextBlock Text="🗓️ Календарь мероприятий" FontSize="20" FontWeight="Bold"
+                   HorizontalAlignment="Center" Foreground="DarkBlue"/>
+
+        <Calendar SelectedDate="{Binding SelectedDate}" HorizontalAlignment="Center"/>
+
+        <TextBlock Text="📋 Доступные мероприятия" FontSize="16" FontWeight="SemiBold"/>
+
+        <ListBox ItemsSource="{Binding Events}"
+                 SelectedItem="{Binding SelectedEvent}"
+                 Height="220"
+                 Background="LightGray"
+                 BorderBrush="Gray" BorderThickness="1">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="White" CornerRadius="5" Margin="3" Padding="8">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="14"
+                                       Foreground="DarkSlateBlue"/>
+                            <TextBlock Text="{Binding Description}" Foreground="Gray" FontSize="12"/>
+                            <TextBlock Text="{Binding Date, StringFormat='Дата: dd.MM.yyyy HH:mm'}"
+                                       Foreground="DarkGreen" FontSize="12"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Button Content="✅ Зарегистрироваться"
+                Command="{Binding RegisterCommand}"
+                HorizontalAlignment="Center"
+                Width="250"
+                Padding="10"
+                Background="DodgerBlue"
+                Foreground="White"
+                FontWeight="Bold"/>
+
+        <TextBlock Text="{Binding Notification}"
+                   Foreground="Green"
+                   TextAlignment="Center"
+                   FontWeight="Bold"
+                   FontSize="14"/>
+    </StackPanel>
+</Window>
